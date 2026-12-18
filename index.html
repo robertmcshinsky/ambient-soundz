@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambient Soundz · Listening Room</title>
+<meta name="description" content="A quiet place for sleep, reading and focus. Find Ambient Soundz on YouTube and Instagram.">
+<meta name="theme-color" content="#03162d"><link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{background:#031326;color:#fff1dd;margin:0;font:16px/1.55 system-ui,sans-serif}main{max-width:750px;margin:auto;padding:0 22px 42px}header{background:linear-gradient(#03132620 30%,#031326 100%),url(lake.png) 42% center/cover;text-align:center;padding:clamp(38px,8vh,102px) 14px 52px}header img{width:124px;height:124px;display:block;margin:auto;filter:drop-shadow(0 3px 9px #001327)}h1,h2,h3{font-family:Gabriola,"Palatino Linotype",Georgia,serif;font-weight:400;line-height:1.12;margin:6px 0}h1{font-size:clamp(35px,8vw,74px);text-shadow:0 3px 20px #00101f}h2{font-size:36px}h3{font-size:30px}small{letter-spacing:.23em;font-size:11px;color:#f3d5a5;text-transform:uppercase}p{margin:10px 0 20px;color:#cbd9e4}a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #f3d5a5;outline-offset:4px}.primary,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:15px;padding:18px 22px;margin:12px 0;background:#122943;border:1px solid #36516b}.primary{background:#ffe6be;color:#091c31;border:0;font-weight:650}.primary:hover{background:#fff2db}.line:hover{border-color:#ffdfa9}.primary span,.line span{font-size:22px}section{margin:24px 0 32px}article{border-radius:18px;padding:18px;background:#0c223a;margin:16px 0;scroll-margin-top:14px}article img{width:100%;border-radius:12px;display:block;margin-bottom:18px}button{font-size:14px;border:1px solid #47647c;border-radius:32px;padding:10px 15px;background:transparent;margin:5px 5px 0 0}button[aria-pressed=true]{background:#ffe6be;color:#091c31}footer{text-align:center;color:#9cb0c5;padding-top:24px;font-size:13px}#intro{text-align:center;max-width:490px;margin:0 auto 24px}#intro p{font-size:17px}#library[hidden]{display:none}hr{border:0;border-top:1px solid #28435a;margin:32px 0}#channel{max-width:550px;margin:0 auto}.launch{font-size:14px;text-align:center}
+</style>
+</head>
+<body><header><img src="crane.png" alt=""><h1>Ambient Soundz</h1><small>Sleep　·　Read　·　Focus</small></header>
+<main><section id="intro"><h2>The listening room</h2><p>Rain against glass. A fire settling into coals.<br>The gentle rhythm of a train at night.</p></section>
+<section id="library" hidden><nav aria-label="Filter by screen"></nav><div id="sessions"></div></section>
+<div id="channel"><a class="primary" href="https://www.youtube.com/@AmbientSoundzTV">Open Ambient Soundz on YouTube <span>↗</span></a>
+<p id="soon" class="launch">Our first full-length sessions are coming soon.</p>
+<a class="line" href="https://www.instagram.com/ambientsoundztv/">Instagram <span>↗</span></a></div>
+<footer>Ambient Soundz　·　@AmbientSoundzTV</footer></main>
+<script src="library.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const valid=s=>/^[a-z0-9-]+$/.test(s.slug)&&/^[a-zA-Z0-9_-]{11}$/.test(s.video)&&[3,10].includes(s.hours)&&['Scenic','Black screen'].includes(s.screen);
+const list=sessionsData.filter(valid);
+if(list.length){
+el('library').hidden=false;el('soon').hidden=true;
+const nav=document.querySelector('nav');
+for(const label of ['All','Scenic','Black screen']){
+ const b=document.createElement('button'); b.textContent=label;b.setAttribute('aria-pressed',label==='All');
+ b.onclick=()=>{for(const x of nav.children)x.setAttribute('aria-pressed',x===b);for(const x of el('sessions').children)x.hidden=label!=='All'&&x.dataset.screen!==label};nav.append(b)}
+for(const s of list){
+ const card=document.createElement('article');card.id=s.slug;card.dataset.screen=s.screen;
+ const img=document.createElement('img');img.src=s.slug+'.jpg';img.alt=s.title;img.loading='lazy';
+ const h=document.createElement('h3');h.textContent=s.title;
+ const label=document.createElement('small');label.textContent=s.hours+' hours · '+s.screen;
+ const a=document.createElement('a');a.className='primary';a.textContent='Play on YouTube ↗';a.href='https://www.youtube.com/watch?v='+s.video;
+ card.append(img,label,h,a);el('sessions').append(card)}
+ const target=el(location.hash.slice(1));if(target&&target.tagName==='ARTICLE')target.scrollIntoView()
+}
+</script></body></html>
